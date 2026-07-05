@@ -1,0 +1,68 @@
+# 1) Arrancamos viendo el estado inicial: 2 naves
+GET http://localhost:3000/naves
+ 
+###
+ 
+# 2) Buscamos una que sí existe
+GET http://localhost:3000/naves/1
+ 
+###
+ 
+# 3) Buscamos una que NO existe — para mostrar el 404 en vivo
+GET http://localhost:3000/naves/99
+ 
+###
+ 
+# 4) CREATE — registramos una nave nueva (mira cómo el id se asigna solo)
+POST http://localhost:3000/naves
+Content-Type: application/json
+ 
+{
+  "nombre": "Vanguardia",
+  "clase": "Crucero",
+  "integridad": 100
+}
+ 
+###
+ 
+# 5) Confirmamos que ya son 3 naves
+GET http://localhost:3000/naves
+ 
+###
+ 
+# 6) UPDATE — la nave 2 (Centinela IX) recibió daño, bajamos su integridad
+PUT http://localhost:3000/naves/2
+Content-Type: application/json
+ 
+{
+  "nombre": "Centinela IX",
+  "clase": "Fragata",
+  "integridad": 45
+}
+ 
+###
+ 
+# 7) Confirmamos el cambio puntual
+GET http://localhost:3000/naves/2
+ 
+###
+ 
+# 8) UPDATE sobre un id que no existe — otra vez el 404
+PUT http://localhost:3000/naves/99
+Content-Type: application/json
+ 
+{
+  "nombre": "Fantasma",
+  "clase": "Interceptor",
+  "integridad": 100
+}
+ 
+###
+ 
+# 9) DELETE — la nave 1 (Halcón de Bit) fue destruida en combate
+DELETE http://localhost:3000/naves/1
+ 
+###
+ 
+# 10) Confirmamos que ya quedaron solo 2 naves en el array
+GET http://localhost:3000/naves
